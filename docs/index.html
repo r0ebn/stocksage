@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockSage Agent — Base Sepolia (Simulation Only)</title>
+<style>
+  :root { --bg:#0b1020; --card:#141b34; --line:#263157; --text:#eef1ff; --muted:#9aa6d6; --accent:#4f7cff; --good:#37d99a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  .wrap { max-width:960px; margin:0 auto; padding:28px 18px 56px; }
+  .badge { display:inline-block; padding:4px 10px; border:1px solid var(--accent); border-radius:999px; color:var(--accent); font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  h1 { font-size:34px; margin:14px 0 6px; }
+  .sub { color:var(--muted); line-height:1.55; max-width:70ch; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-top:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .card h3 { margin:0 0 4px; font-size:20px; }
+  .bar { height:10px; background:#0d1330; border-radius:999px; overflow:hidden; margin-top:10px; }
+  .fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--good)); }
+  .meta { color:var(--muted); font-size:13px; line-height:1.6; }
+  .reason { white-space:pre-wrap; line-height:1.65; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:12px 18px; font-size:15px; cursor:pointer; }
+  button:disabled { opacity:.55; cursor:default; }
+  .hash { font-family:ui-monospace,Menlo,monospace; font-size:12px; word-break:break-all; color:var(--muted); }
+  footer { margin-top:28px; color:var(--muted); font-size:13px; line-height:1.6; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">Simulation only · Base Sepolia testnet</span>
+  <h1>StockSage Agent</h1>
+  <p class="sub">An autonomous agent that researches mock tokenized stocks, commits its reasoning onchain before it acts, and publishes every decision for anyone to verify or follow. Mock assets give no rights in any real public company and have no monetary value.</p>
+
+  <div class="grid" id="allocations"></div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Why the agent chose this</h3>
+    <p class="reason" id="reasoning">Loading decision…</p>
+    <p class="hash" id="hash"></p>
+    <p class="meta" id="decisionLine"></p>
+    <p class="meta" id="followers">Followers onchain: loading…</p>
+    <button id="followBtn">Follow this decision with my testnet wallet</button>
+    <p class="meta" id="followNote">Following records your own wallet against this decision in the AgentDecisionLog contract. One real user, one real testnet transaction. You need a wallet such as MetaMask or Rabby on Base Sepolia (chain 84532) with a little testnet ETH for gas.</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Decision history</h3>
+    <p class="meta" id="history">Loading…</p>
+  </div>
+
+  <footer>
+    Built for the Base Stocks Maxxing Builder Quest, track Agentic Stock Finance.
+    Follower counts on this page are read straight from the AgentDecisionLog contract on Base Sepolia.
+  </footer>
+</div>
+<script>
+const RPC = "https://sepolia.base.org";
+const EXPLORER = "https://sepolia.basescan.org";
+const FOLLOW_SELECTOR = "0x71b8e484"; // followDecision(uint256)
+const DECISIONS_SELECTOR = "0xb829df82"; // decisions(uint256)
+const HAS_FOLLOWED_SELECTOR = "0xf7a08848"; // hasFollowed(uint256,address)"
+const BASE_SEPOLIA_HEX = "0x14a34"; // 84532
+
+function word(n) { return BigInt(n).toString(16).padStart(64, "0"); }
+function wordAt(hex, i) { return BigInt("0x" + hex.slice(2 + i * 64, 2 + (i + 1) * 64)); }
+
+async function rpc(method, params) {
+  const res = await fetch(RPC, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+  });
+  const j = await res.json();
+  if (j.error) throw new Error(j.error.message || "RPC error");
+  return j.result;
+}
+
+async function readFollowers(contract, decisionId) {
+  const data = DECISIONS_SELECTOR + word(decisionId);
+  const out = await rpc("eth_call", [{ to: contract, data }, "latest"]);
+  // decisions tuple words: 0 id, 1 timestamp, 2 reasoningHash, 3 string offset, 4 topAllocationBps, 5 totalFollowers, 6 exists
+  return wordAt(out, 5);
+}
+
+async function readHasFollowed(contract, decisionId, address) {
+  const data = HAS_FOLLOWED_SELECTOR + word(decisionId) + address.slice(2).padStart(64, "0");
+  const out = await rpc("eth_call", [{ to: contract, data }, "latest"]);
+  return BigInt(out) !== 0n;
+}
+
+let dec = null;
+
+async function refreshFollowers() {
+  const el = document.getElementById("followers");
+  try {
+    const n = await readFollowers(dec.deployment.agentDecisionLog, dec.decisionId);
+    el.textContent = "Followers onchain for decision " + dec.decisionId + ": " + n.toString() + (n === 0n ? " — be the first to follow it." : ".");
+  } catch (e) {
+    el.textContent = "Followers onchain: could not be read right now (" + e.message + ").";
+  }
+}
+
+async function main() {
+  try {
+    const res = await fetch("./data.json");
+    dec = await res.json();
+  } catch (e) {
+    document.getElementById("reasoning").textContent = "Decision data not loaded yet.";
+    return;
+  }
+  const box = document.getElementById("allocations");
+  for (const a of dec.allocations) {
+    const rank = dec.ranking.find(r => r.symbol === a.symbol) || {};
+    const el = document.createElement("div");
+    el.className = "card";
+    el.innerHTML = "<h3>" + a.symbol + "</h3>" +
+      "<div class='meta'>Allocation " + (a.bps / 100).toFixed(2) + "% · Momentum " + ((rank.momentum || 0) * 100).toFixed(1) + "% · Last mock price $" + (rank.lastPrice || 0) + "</div>" +
+      "<div class='bar'><div class='fill' style='width:" + (a.bps / 100) + "%'></div></div>";
+    box.appendChild(el);
+  }
+  document.getElementById("reasoning").textContent = dec.reasoning;
+  document.getElementById("hash").textContent = "Reasoning hash (committed onchain before execution): " + dec.reasoningHash;
+  const line = document.getElementById("decisionLine");
+  if (dec.publishedDecision) {
+    line.innerHTML = "Decision " + dec.decisionId + " for " + dec.date + " · Published onchain: <a href='" + dec.publishedDecision.explorer + "' target='_blank' rel='noreferrer'>" + dec.publishedDecision.transactionHash.slice(0, 18) + "…</a> · Contract: <a href='" + dec.deployment.explorer + "' target='_blank' rel='noreferrer'>" + dec.deployment.agentDecisionLog.slice(0, 10) + "…</a>";
+  }
+  const hist = document.getElementById("history");
+  if (dec.decisionHistory) {
+    hist.innerHTML = dec.decisionHistory.map(h =>
+      "Decision " + h.decisionId + " (" + h.date + "): top " + h.topSymbol + " at " + (h.topAllocationBps / 100).toFixed(2) + "% · <a href='" + EXPLORER + "/tx/" + h.transactionHash + "' target='_blank' rel='noreferrer'>tx " + h.transactionHash.slice(0, 10) + "…</a>"
+    ).join("<br>");
+  }
+  refreshFollowers();
+  const btn = document.getElementById("followBtn");
+  const note = document.getElementById("followNote");
+  btn.addEventListener("click", async () => {
+    if (!window.ethereum) {
+      note.textContent = "No wallet found in this browser. Install MetaMask or Rabby, switch it to Base Sepolia, and load it with a little free testnet ETH from a faucet, then try again.";
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "Connecting wallet…";
+    try {
+      const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+      const me = accounts[0];
+      let chainId = await window.ethereum.request({ method: "eth_chainId" });
+      if (chainId !== BASE_SEPOLIA_HEX) {
+        try {
+          await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: BASE_SEPOLIA_HEX }] });
+        } catch (e) {
+          if (e.code === 4902) {
+            await window.ethereum.request({
+              method: "wallet_addEthereumChain",
+              params: [{ chainId: BASE_SEPOLIA_HEX, chainName: "Base Sepolia", nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: [RPC], blockExplorerUrls: [EXPLORER] }],
+            });
+          } else throw e;
+        }
+      }
+      const already = await readHasFollowed(dec.deployment.agentDecisionLog, dec.decisionId, me);
+      if (already) {
+        note.textContent = "Your wallet " + me + " already followed decision " + dec.decisionId + ". One follow per wallet, by design.";
+        btn.textContent = "Already following";
+        return;
+      }
+      btn.textContent = "Confirm the transaction in your wallet…";
+      const txHash = await window.ethereum.request({
+        method: "eth_sendTransaction",
+        params: [{ from: me, to: dec.deployment.agentDecisionLog, value: "0x0", data: FOLLOW_SELECTOR + word(dec.decisionId) }],
+      });
+      note.innerHTML = "Follow sent. Transaction: <a href='" + EXPLORER + "/tx/" + txHash + "' target='_blank' rel='noreferrer'>" + txHash.slice(0, 18) + "…</a> — refreshing the follower count once it lands.";
+      btn.textContent = "Follow sent — waiting for confirmation…";
+      for (let i = 0; i < 30; i++) {
+        await new Promise(r => setTimeout(r, 2000));
+        const receipt = await rpc("eth_getTransactionReceipt", [txHash]);
+        if (receipt) {
+          btn.textContent = "Following ✓";
+          refreshFollowers();
+          return;
+        }
+      }
+      btn.disabled = false;
+      btn.textContent = "Follow this decision with my testnet wallet";
+    } catch (e) {
+      btn.disabled = false;
+      btn.textContent = "Follow this decision with my testnet wallet";
+      note.textContent = "Follow did not go through: " + (e && e.message ? e.message : e) + " — check your wallet is on Base Sepolia with testnet ETH for gas, then try again.";
+    }
+  });
+}
+main();
+</script>
+</body>
+</html>
