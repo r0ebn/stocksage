@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-30",
+  "network": "base-sepolia",
+  "simulationOnly": true,
+  "allocations": [
+    {
+      "symbol": "mAAPL",
+      "bps": 5489
+    },
+    {
+      "symbol": "mMSFT",
+      "bps": 3241
+    },
+    {
+      "symbol": "mCOIN",
+      "bps": 500
+    }
+  ],
+  "ranking": [
+    {
+      "symbol": "mAAPL",
+      "name": "Mock Apple",
+      "momentum": 0.12128321978071559,
+      "volatility": 0.009056476776597149,
+      "score": 10.135897087220187,
+      "lastPrice": 248.51
+    },
+    {
+      "symbol": "mMSFT",
+      "name": "Mock Microsoft",
+      "momentum": 0.07822410147991553,
+      "volatility": 0.008355325336267582,
+      "score": 5.984238574012685,
+      "lastPrice": 423.3
+    },
+    {
+      "symbol": "mCOIN",
+      "name": "Mock Coinbase",
+      "momentum": 0.017293768991259385,
+      "volatility": 0.0071603613834866015,
+      "score": 0.15409739475888617,
+      "lastPrice": 271.18
+    },
+    {
+      "symbol": "mNVDA",
+      "name": "Mock NVIDIA",
+      "momentum": -0.0006373994104055318,
+      "volatility": 0.008256026988956913,
+      "score": -1.880065878611074,
+      "lastPrice": 125.43
+    },
+    {
+      "symbol": "mTSLA",
+      "name": "Mock Tesla",
+      "momentum": -0.015948188625784246,
+      "volatility": 0.0078135193596974,
+      "score": -3.3137931217118526,
+      "lastPrice": 243.11
+    }
+  ],
+  "reasoning": "StockSage decision for 2026-11-30 on Base Sepolia testnet, simulation only. Ranked by momentum rewarded and volatility penalised across 30 mock daily closes. mAAPL momentum 12.1 percent, volatility 0.91 percent, score 10.14, allocation 5489 bps. mMSFT momentum 7.8 percent, volatility 0.84 percent, score 5.98, allocation 3241 bps. mCOIN momentum 1.7 percent, volatility 0.72 percent, score 0.15, allocation 500 bps. Cash buffer 770 bps held back on purpose. No real asset, no real company claim.",
+  "reasoningHash": "0x3d16494ba49dc3f6f7e0ea80bfaf69fab664e11cb36a16a87776a8be2ac173fc",
+  "totalBps": 9230
+}

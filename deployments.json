@@ -1,0 +1,14 @@
+{
+  "chainId": 84532,
+  "network": "Base Sepolia",
+  "deployer": "0xa2b636460d117Cc69981c0c7e773DA893c23986f",
+  "deployedAt": "2026-11-29T05:27:00Z",
+  "agentDecisionLog": "0x2b86FDF544c49f855C2690c5EED632B74e4f185d",
+  "mockStocks": {
+    "mAAPL": "0x79544bf4e6fa6C1dDD64d7c2C74C9e0F3F9e2144",
+    "mNVDA": "0x6743477D0C74288651e600c538b779308468f5E2",
+    "mTSLA": "0x7dcd913eA4949cCD2368905A83e4e4932f2988d1",
+    "mMSFT": "0x68a7dBB9c62f53D145Aa2285f6e7195cF4A068B0",
+    "mCOIN": "0x5f0dF0072DC3aEe13b0B3012eFCba4ACd257cd06"
+  }
+}
