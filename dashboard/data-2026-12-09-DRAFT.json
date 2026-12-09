@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-09",
+  "network": "base-sepolia",
+  "simulationOnly": true,
+  "allocations": [
+    {
+      "symbol": "mCOIN",
+      "bps": 3858
+    },
+    {
+      "symbol": "mMSFT",
+      "bps": 2622
+    },
+    {
+      "symbol": "mNVDA",
+      "bps": 2520
+    }
+  ],
+  "ranking": [
+    {
+      "symbol": "mCOIN",
+      "name": "Mock Coinbase",
+      "momentum": 0.08379694019471488,
+      "volatility": 0.0086647117885203,
+      "score": 6.473457425997022,
+      "lastPrice": 280.53
+    },
+    {
+      "symbol": "mMSFT",
+      "name": "Mock Microsoft",
+      "momentum": 0.060424208557059225,
+      "volatility": 0.00746681102200706,
+      "score": 4.39972243086437,
+      "lastPrice": 436.46
+    },
+    {
+      "symbol": "mNVDA",
+      "name": "Mock NVIDIA",
+      "momentum": 0.06131027918781729,
+      "volatility": 0.008644261072729607,
+      "score": 4.229290482781216,
+      "lastPrice": 133.81
+    },
+    {
+      "symbol": "mTSLA",
+      "name": "Mock Tesla",
+      "momentum": 0.04702444208289056,
+      "volatility": 0.010280857870991119,
+      "score": 2.44065547667101,
+      "lastPrice": 236.46
+    },
+    {
+      "symbol": "mAAPL",
+      "name": "Mock Apple",
+      "momentum": -0.03404478198245389,
+      "volatility": 0.010055736362767895,
+      "score": -5.616740198054326,
+      "lastPrice": 221.31
+    }
+  ],
+  "reasoning": "StockSage decision for 2026-12-09 on Base Sepolia testnet, simulation only. Ranked by momentum rewarded and volatility penalised across 30 mock daily closes. mCOIN momentum 8.4 percent, volatility 0.87 percent, score 6.47, allocation 3858 bps. mMSFT momentum 6.0 percent, volatility 0.75 percent, score 4.40, allocation 2622 bps. mNVDA momentum 6.1 percent, volatility 0.86 percent, score 4.23, allocation 2520 bps. Cash buffer 1000 bps held back on purpose. No real asset, no real company claim.",
+  "reasoningHash": "0x5c430c97ac40324ca762de62940a05e0e5facef74799607d9d94de565619a4d1",
+  "totalBps": 9000
+}
