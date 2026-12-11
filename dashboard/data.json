@@ -1,65 +1,65 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-11",
   "network": "base-sepolia",
   "simulationOnly": true,
   "allocations": [
     {
-      "symbol": "mCOIN",
-      "bps": 3858
+      "symbol": "mAAPL",
+      "bps": 5492
     },
     {
-      "symbol": "mMSFT",
-      "bps": 2622
+      "symbol": "mCOIN",
+      "bps": 2931
     },
     {
       "symbol": "mNVDA",
-      "bps": 2520
+      "bps": 577
     }
   ],
   "ranking": [
     {
-      "symbol": "mCOIN",
-      "name": "Mock Coinbase",
-      "momentum": 0.08379694019471488,
-      "volatility": 0.0086647117885203,
-      "score": 6.473457425997022,
-      "lastPrice": 280.53
+      "symbol": "mAAPL",
+      "name": "Mock Apple",
+      "momentum": 0.06324296386787567,
+      "volatility": 0.007113319382425144,
+      "score": 4.759366122654036,
+      "lastPrice": 226.29
     },
     {
-      "symbol": "mMSFT",
-      "name": "Mock Microsoft",
-      "momentum": 0.060424208557059225,
-      "volatility": 0.00746681102200706,
-      "score": 4.39972243086437,
-      "lastPrice": 436.46
+      "symbol": "mCOIN",
+      "name": "Mock Coinbase",
+      "momentum": 0.04403414730990671,
+      "volatility": 0.00847027125418568,
+      "score": 2.5399550550698207,
+      "lastPrice": 262.94
     },
     {
       "symbol": "mNVDA",
       "name": "Mock NVIDIA",
-      "momentum": 0.06131027918781729,
-      "volatility": 0.008644261072729607,
-      "score": 4.229290482781216,
-      "lastPrice": 133.81
+      "momentum": 0.01766221952698615,
+      "volatility": 0.007414928933227369,
+      "score": 0.13493758738859385,
+      "lastPrice": 134.25
     },
     {
       "symbol": "mTSLA",
       "name": "Mock Tesla",
-      "momentum": 0.04702444208289056,
-      "volatility": 0.010280857870991119,
-      "score": 2.44065547667101,
-      "lastPrice": 236.46
+      "momentum": 0.007743997377693954,
+      "volatility": 0.007831718150405282,
+      "score": -0.9485782553197666,
+      "lastPrice": 245.95
     },
     {
-      "symbol": "mAAPL",
-      "name": "Mock Apple",
-      "momentum": -0.03404478198245389,
-      "volatility": 0.010055736362767895,
-      "score": -5.616740198054326,
-      "lastPrice": 221.31
+      "symbol": "mMSFT",
+      "name": "Mock Microsoft",
+      "momentum": -0.055996517820565354,
+      "volatility": 0.007815122583193992,
+      "score": -7.318978750359214,
+      "lastPrice": 368.69
     }
   ],
-  "reasoning": "StockSage decision for 2026-12-09 on Base Sepolia testnet, simulation only. Ranked by momentum rewarded and volatility penalised across 30 mock daily closes. mCOIN momentum 8.4 percent, volatility 0.87 percent, score 6.47, allocation 3858 bps. mMSFT momentum 6.0 percent, volatility 0.75 percent, score 4.40, allocation 2622 bps. mNVDA momentum 6.1 percent, volatility 0.86 percent, score 4.23, allocation 2520 bps. Cash buffer 1000 bps held back on purpose. No real asset, no real company claim.",
-  "reasoningHash": "0x5c430c97ac40324ca762de62940a05e0e5facef74799607d9d94de565619a4d1",
+  "reasoning": "StockSage decision for 2026-12-11 on Base Sepolia testnet, simulation only. Ranked by momentum rewarded and volatility penalised across 30 mock daily closes. mAAPL momentum 6.3 percent, volatility 0.71 percent, score 4.76, allocation 5492 bps. mCOIN momentum 4.4 percent, volatility 0.85 percent, score 2.54, allocation 2931 bps. mNVDA momentum 1.8 percent, volatility 0.74 percent, score 0.13, allocation 577 bps. Cash buffer 1000 bps held back on purpose. No real asset, no real company claim.",
+  "reasoningHash": "0x12528d1d862c3dbaf9e3040456ccd7c7fb64b849b85a9070ce5915c33c3c03a7",
   "totalBps": 9000,
   "deployment": {
     "chainId": 84532,
@@ -75,13 +75,13 @@
     },
     "explorer": "https://sepolia.basescan.org/address/0x2b86FDF544c49f855C2690c5EED632B74e4f185d"
   },
-  "decisionId": 8,
+  "decisionId": 9,
   "publishedDecision": {
-    "decisionId": 8,
-    "transactionHash": "0xe551867511e3102f125d579e507ae0ad4de2c8ff31b6b5fd1bab502a0080a317",
-    "blockNumber": "0x4216df4",
-    "reasoningHash": "0x5c430c97ac40324ca762de62940a05e0e5facef74799607d9d94de565619a4d1",
-    "explorer": "https://sepolia.basescan.org/tx/0xe551867511e3102f125d579e507ae0ad4de2c8ff31b6b5fd1bab502a0080a317"
+    "decisionId": 9,
+    "transactionHash": "0x7fae16abff5a4eff6427ab8dee7b2a22a30499d348385731959c1ed09b42f1b7",
+    "blockNumber": "0x42e9d26",
+    "reasoningHash": "0x12528d1d862c3dbaf9e3040456ccd7c7fb64b849b85a9070ce5915c33c3c03a7",
+    "explorer": "https://sepolia.basescan.org/tx/0x7fae16abff5a4eff6427ab8dee7b2a22a30499d348385731959c1ed09b42f1b7"
   },
   "decisionHistory": [
     {
@@ -139,6 +139,20 @@
       "topSymbol": "mCOIN",
       "topAllocationBps": 3858,
       "transactionHash": "0xe551867511e3102f125d579e507ae0ad4de2c8ff31b6b5fd1bab502a0080a317"
+    },
+    {
+      "decisionId": 10,
+      "date": "2026-12-10",
+      "topSymbol": "mCOIN",
+      "topAllocationBps": 6000,
+      "transactionHash": "0xa8e544246ccd04c34e81aec88c1f5b91afd16340d25f4028cd7410cb05e1b81e"
+    },
+    {
+      "decisionId": 9,
+      "date": "2026-12-11",
+      "topSymbol": "mAAPL",
+      "topAllocationBps": 5492,
+      "transactionHash": "0x7fae16abff5a4eff6427ab8dee7b2a22a30499d348385731959c1ed09b42f1b7"
     }
   ]
 }
